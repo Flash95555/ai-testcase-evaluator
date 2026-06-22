@@ -1,0 +1,6 @@
+weights:
+  structure: 0.20
+  coverage: 0.35
+  executability: 0.20
+  risk: 0.15
+  hallucination: 0.10
