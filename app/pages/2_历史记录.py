@@ -21,6 +21,7 @@ rows = repository.list_evaluation_runs(
     passed=passed_filter,
     failure_type=None if failure_type == "全部" else failure_type,
 )
+st.caption(f"当前筛选条件下共 {len(rows)} 条已保存评测记录。")
 
 if not rows:
     st.info("暂无符合条件的评测记录。")

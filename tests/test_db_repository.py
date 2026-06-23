@@ -4,7 +4,14 @@ import pytest
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, select
 
-from ai_test_eval.db.models import AIOutput, EvaluationRun, Project, Prompt, Requirement
+from ai_test_eval.db.models import (
+    AIOutput,
+    EvaluationRun,
+    Project,
+    Prompt,
+    ReportRecord,
+    Requirement,
+)
 from ai_test_eval.db.repository import EvaluationRepository
 from ai_test_eval.db.session import create_db_engine, init_db
 from ai_test_eval.evaluator import evaluate_sample
@@ -102,3 +109,33 @@ def test_invalid_jsonl_import_reports_line_number(engine: Engine) -> None:
 
     with pytest.raises(ValueError, match="line 2"):
         repository.parse_jsonl_text('{"id": "ok"}\nnot-json\n')
+
+
+def test_save_report_record(engine: Engine) -> None:
+    repository = EvaluationRepository(engine)
+
+    record = repository.save_report_record(
+        title="AI产品测试报告V1",
+        product_name="ChatGPT",
+        evaluation_run_id=None,
+        markdown_content="# AI产品测试报告V1",
+    )
+
+    assert record.report_id is not None
+    assert repository.list_report_records()[0].title == "AI产品测试报告V1"
+    with Session(engine) as session:
+        assert len(list(session.exec(select(ReportRecord)))) == 1
+
+
+def test_database_url_can_be_overridden_by_environment(
+    tmp_path: Path, monkeypatch
+) -> None:
+    database_path = tmp_path / "environment.db"
+    monkeypatch.setenv(
+        "AI_TEST_EVAL_DATABASE_URL", f"sqlite:///{database_path.as_posix()}"
+    )
+
+    environment_engine = create_db_engine()
+    init_db(environment_engine)
+
+    assert database_path.exists()

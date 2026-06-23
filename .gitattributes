@@ -1,0 +1,41 @@
+# Normalize all text files to LF in repository and working tree
+* text=auto eol=lf
+
+# Explicit Git metadata / extensionless files
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.gitkeep text eol=lf
+
+# Source code and config files
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+
+# Windows scripts can keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.docx binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+
+# Python、Markdown、JSON、TOML 等项目文件统一用 LF；
+# Windows 脚本可以保留 CRLF；
+# 图片、PDF、DOCX、数据库文件按二进制处理。

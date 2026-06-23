@@ -1,4 +1,4 @@
-# AI 生成测试用例质量评测系统 v0.3
+# AI 生成测试用例质量评测系统 v0.3.1
 
 [![CI](https://github.com/Flash95555/ai-testcase-evaluator/actions/workflows/ci.yml/badge.svg)](https://github.com/Flash95555/ai-testcase-evaluator/actions/workflows/ci.yml)
 
@@ -34,8 +34,17 @@ streamlit run app/streamlit_app.py
 - 历史记录：按项目、通过状态和失败类型过滤，查看完整详情。
 - 数据集管理：导入、导出兼容 v0.2 schema 的 JSONL。
 - Prompt 对比：按需求比较不同 Prompt 版本和模型得分。
+- AI 产品测试报告生成器：关联评测结果、记录人工执行与 Bug，并导出 Markdown、DOCX 和 PDF。
 
 本地数据默认保存在 `data/ai_test_eval.db`。无需配置外部数据库。
+点击“开始评测”后，结果会自动保存到本地数据库并出现在历史记录页面。
+
+如果报告生成器提示缺少 `docx` 或 `reportlab`，请停止 Streamlit，在同一终端执行：
+
+```powershell
+python -m pip install -e .
+python -m streamlit run app/streamlit_app.py
+```
 
 命令行生成评分报告：
 
@@ -129,6 +138,7 @@ configs/               指标权重
 reports/               可追踪 JSON 报告
 scripts/run_eval.py    批量评测入口
 src/ai_test_eval/db/   SQLModel 模型、会话和 Repository
+src/ai_test_eval/reporting/ Markdown、DOCX、PDF 报告生成模块
 src/ai_test_eval/      加载器、评测引擎和各维度指标
 tests/                 质量回归和数据库单元测试
 ```

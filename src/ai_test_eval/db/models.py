@@ -57,3 +57,14 @@ class EvaluationRun(SQLModel, table=True):
     quality_gate_json: str
     details_json: str
     created_at: datetime = Field(default_factory=utc_now, index=True)
+
+
+class ReportRecord(SQLModel, table=True):
+    report_id: int | None = Field(default=None, primary_key=True)
+    title: str
+    product_name: str = Field(index=True)
+    evaluation_run_id: int | None = Field(
+        default=None, foreign_key="evaluationrun.id", index=True
+    )
+    markdown_content: str
+    created_at: datetime = Field(default_factory=utc_now, index=True)

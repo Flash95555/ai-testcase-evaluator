@@ -4,7 +4,14 @@ from typing import Any
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, select
 
-from ai_test_eval.db.models import AIOutput, EvaluationRun, Project, Prompt, Requirement
+from ai_test_eval.db.models import (
+    AIOutput,
+    EvaluationRun,
+    Project,
+    Prompt,
+    ReportRecord,
+    Requirement,
+)
 from ai_test_eval.evaluator import evaluate_sample
 from ai_test_eval.schemas import EvaluationResult
 
@@ -163,6 +170,34 @@ class EvaluationRepository:
                 )
             )
             return [self._comparison_row(session, run) for run in runs]
+
+    def save_report_record(
+        self,
+        *,
+        title: str,
+        product_name: str,
+        evaluation_run_id: int | None,
+        markdown_content: str,
+    ) -> ReportRecord:
+        with Session(self.engine) as session:
+            record = ReportRecord(
+                title=title,
+                product_name=product_name,
+                evaluation_run_id=evaluation_run_id,
+                markdown_content=markdown_content,
+            )
+            session.add(record)
+            session.commit()
+            session.refresh(record)
+            return record
+
+    def list_report_records(self) -> list[ReportRecord]:
+        with Session(self.engine) as session:
+            return list(
+                session.exec(
+                    select(ReportRecord).order_by(ReportRecord.created_at.desc())
+                )
+            )
 
     def import_samples(
         self, samples: list[dict[str, Any]], project_name: str = "JSONL Import"

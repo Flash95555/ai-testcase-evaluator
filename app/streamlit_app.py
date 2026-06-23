@@ -9,7 +9,7 @@ repository = get_repository()
 st.title("AI 生成测试用例质量评测系统")
 st.caption("v0.3 · Streamlit AI 测试工作台")
 st.write(
-    "从左侧页面进入评测工作台、历史记录、数据集管理或 Prompt 对比。"
+    "从左侧页面进入评测工作台、历史记录、数据集管理、Prompt 对比或 AI 产品测试报告生成器。"
     "所有保存结果都写入本地 SQLite 数据库。"
 )
 
